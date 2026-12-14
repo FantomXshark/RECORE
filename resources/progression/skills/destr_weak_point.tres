@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/progression/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "destr_weak_point"
+title = "Слабое место"
+description = "Шанс критического удара +5% за каждый ранг. Крит наносит 150% урона."
+branch = &"destruction"
+stat = &"crit_chance"
+mode = 1
+value_per_rank = 0.05
+max_rank = 3
+required_level = 2
+requires_skill = ""
+requires_rank = 1
+icon_color = Color(1, 0.729412, 0.341176, 1)

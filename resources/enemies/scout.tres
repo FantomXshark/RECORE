@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "scout"
+display_name = "Разведчик"
+description = "Быстрый и хрупкий охотник руин. Сближается на высокой скорости и проводит серию из трёх быстрых ударов, после чего уходит на короткий кулдаун."
+max_health = 30
+move_speed = 180.0
+damage = 4
+armor = 0.0
+detection_radius = 380.0
+attack_range = 46.0
+attack_interval = 1.25
+telegraph_time = 0.1
+hurt_duration = 0.16
+death_duration = 0.7
+knockback_scale = 1.0
+staggerable = true
+xp_reward = 12
+loot_table = [{
+"chance": 1.0,
+"id": "scrap_metal",
+"max_amount": 2,
+"min_amount": 1
+}, {
+"chance": 0.5,
+"id": "energy_cell",
+"max_amount": 1,
+"min_amount": 1
+}, {
+"chance": 0.2,
+"id": "random_module",
+"max_amount": 1,
+"min_amount": 1
+}]

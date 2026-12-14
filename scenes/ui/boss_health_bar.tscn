@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/boss_health_bar.gd" id="1_script"]
+
+[node name="BossHealthBar" type="CanvasLayer"]
+layer = 9
+script = ExtResource("1_script")
+
+[node name="Bar" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -100.0
+offset_right = 360.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2

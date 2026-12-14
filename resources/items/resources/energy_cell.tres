@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "energy_cell"
+display_name = "Энергоячейка"
+description = "Компактный накопитель энергии. Используется для крафта и улучшений, связанных с энергетикой ядра."
+rarity = 1
+icon_color = Color(0.486275, 0.941176, 0.784314, 1)
+stackable = true
+max_stack = 99
+category = 2

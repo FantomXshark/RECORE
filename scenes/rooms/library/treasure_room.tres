@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RoomData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/rooms/room_data.gd" id="1_roomdata"]
+
+[resource]
+script = ExtResource("1_roomdata")
+room_id = "treasure_room"
+allowed_types = ["treasure"]
+scene_path = "res://scenes/rooms/library/treasure_room.tscn"
+size = Vector2i(3, 3)
+doors = ["N", "E", "S", "W"]
+tilemap_data = {
+"accent_color": Color(0.901961, 0.717647, 0.419608, 1),
+"accent_soft": Color(0.901961, 0.717647, 0.419608, 0.3),
+"floor_alt_color": Color(0.129412, 0.137255, 0.223529, 1),
+"floor_color": Color(0.101961, 0.109804, 0.184314, 1),
+"grid_color": Color(0.176471, 0.188235, 0.298039, 1),
+"pad_color": Color(0.109804, 0.105882, 0.184314, 1),
+"tile_size": 128,
+"wall_color": Color(0.164706, 0.160784, 0.266667, 1),
+"wall_highlight": Color(0.313726, 0.298039, 0.470588, 1),
+"wall_shadow": Color(0.05098, 0.047059, 0.105882, 1)
+}
+spawn_points = {
+"chests": [Vector2i(1, 1)],
+"decor": [Vector2i(0, 0), Vector2i(2, 0), Vector2i(0, 2), Vector2i(2, 2)],
+"enemies": []
+}
+decor_kinds = Array[String](["rune_stone", "urn", "brazier", "rubble"])

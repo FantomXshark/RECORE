@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="RoomData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/rooms/room_data.gd" id="1_roomdata"]
+
+[resource]
+script = ExtResource("1_roomdata")
+room_id = "combat_room_small"
+allowed_types = ["combat"]
+scene_path = "res://scenes/rooms/library/combat_room_small.tscn"
+size = Vector2i(4, 4)
+doors = ["N", "E", "S", "W"]
+tilemap_data = {
+"accent_color": Color(0.603922, 0.482353, 1, 1),
+"accent_soft": Color(0.603922, 0.482353, 1, 0.3),
+"floor_alt_color": Color(0.121569, 0.141176, 0.231373, 1),
+"floor_color": Color(0.098039, 0.113725, 0.192157, 1),
+"grid_color": Color(0.168627, 0.196078, 0.309804, 1),
+"pad_color": Color(0.086275, 0.101961, 0.176471, 1),
+"tile_size": 128,
+"wall_color": Color(0.156863, 0.164706, 0.27451, 1),
+"wall_highlight": Color(0.294118, 0.309804, 0.482353, 1),
+"wall_shadow": Color(0.047059, 0.05098, 0.109804, 1)
+}
+spawn_points = {
+"chests": [],
+"decor": [Vector2i(0, 0), Vector2i(3, 0), Vector2i(0, 3), Vector2i(3, 3)],
+"enemies": [Vector2i(1, 1), Vector2i(2, 2)]
+}
+decor_kinds = Array[String](["column", "statue", "broken_column", "rubble"])

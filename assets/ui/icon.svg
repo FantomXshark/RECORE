@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" shape-rendering="crispEdges">
+  <!-- RE:CORE project icon: a hexagonal core on a dark background. -->
+  <rect width="128" height="128" fill="#0b1220"/>
+  <rect x="8" y="8" width="112" height="112" fill="#101b2e"/>
+  <!-- Outer hexagon frame -->
+  <path d="M56 12h16v8h12v8h8v12h8v16h8v16h-8v16h-8v12h-8v8H76v8H52v-8H40v-8h-8v-12h-8V72H16V56h8V40h8V28h8v-8h16z" fill="#4cd7e8"/>
+  <!-- Inner recess -->
+  <path d="M56 28h16v8h8v8h8v40h-8v8h-8v8H56v-8h-8v-8h-8V44h8v-8h8z" fill="#0b1220"/>
+  <!-- Core -->
+  <rect x="48" y="48" width="32" height="32" fill="#ffb454"/>
+  <rect x="48" y="48" width="32" height="8" fill="#ffd28a"/>
+  <rect x="48" y="72" width="32" height="8" fill="#e07a3f"/>
+  <rect x="56" y="56" width="16" height="16" fill="#fff3d6"/>
+</svg>

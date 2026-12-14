@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_item"]
+[ext_resource type="Resource" path="res://resources/core/modules/pulse.tres" id="2_module"]
+
+[resource]
+script = ExtResource("1_item")
+id = "module_pulse"
+rarity = 0
+icon_color = Color(0.298039, 0.843137, 0.909804, 1)
+stackable = false
+max_stack = 1
+category = 0
+module = ExtResource("2_module")

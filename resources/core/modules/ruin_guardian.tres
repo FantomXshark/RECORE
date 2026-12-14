@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/module_data.gd" id="1_module"]
+
+[resource]
+script = ExtResource("1_module")
+name = "RuinGuardian"
+display_name = "Гнев Хранителя"
+description = "Уникальный эпический модуль Хранителя Руин. Высвобождает энергию древних руин: 40 урона всем врагам в радиусе 200 px вокруг игрока. Стоимость — 60 энергии."
+energy_cost = 60
+category = 0
+rarity = 2
+icon_color = Color(0.752941, 0.54902, 1, 1)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/module_data.gd" id="1_module"]
+
+[resource]
+script = ExtResource("1_module")
+name = "Pulse"
+display_name = "Импульс"
+description = "Высвобождает кольцевую волну энергии вокруг носителя: 15 урона всем врагам в радиусе 150 px. В комбинации с «Искажением» даёт «Временной разлом», с «Перегрузкой» — «Взрывной импульс»."
+energy_cost = 20
+category = 0
+rarity = 0
+icon_color = Color(0.298039, 0.843137, 0.909804, 1)

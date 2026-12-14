@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/progression/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "energy_deep_reservoir"
+title = "Глубокий резервуар"
+description = "Максимальный запас энергии +10% за каждый ранг (100 → 110 → 120 → 130)."
+branch = &"energy"
+stat = &"max_energy"
+mode = 0
+value_per_rank = 0.1
+max_rank = 3
+required_level = 1
+requires_skill = ""
+requires_rank = 1
+icon_color = Color(1, 0.819608, 0.4, 1)

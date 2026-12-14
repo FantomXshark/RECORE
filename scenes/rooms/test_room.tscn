@@ -1,0 +1,653 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/test_room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/test_enemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/core_ui.tscn" id="4_core_ui"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/chest.tscn" id="5_chest"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_ui.tscn" id="6_inventory_ui"]
+
+[sub_resource type="Gradient" id="Gradient_light"]
+offsets = PackedFloat32Array(0, 0.3, 0.65, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.55, 1, 1, 1, 0.16, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_light"]
+gradient = SubResource("Gradient_light")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(2608, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(48, 1392)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_core_pillar"]
+size = Vector2(180, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barrier_west"]
+size = Vector2(340, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar_sw"]
+size = Vector2(92, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate_north"]
+size = Vector2(96, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barrier_east"]
+size = Vector2(300, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plinth_south"]
+size = Vector2(180, 84)
+
+[node name="TestRoom" type="Node2D"]
+script = ExtResource("1_room")
+room_size = Vector2(2560, 1440)
+wall_thickness = 48.0
+grid_step = 80.0
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="WallNorth" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, -720)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallNorth"]
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Body" type="ColorRect" parent="Walls/WallNorth"]
+offset_left = -1304.0
+offset_top = -24.0
+offset_right = 1304.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.141176, 0.196078, 0.301961, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Walls/WallNorth"]
+offset_left = -1304.0
+offset_top = -24.0
+offset_right = 1304.0
+offset_bottom = -16.0
+mouse_filter = 2
+color = Color(0.239216, 0.333333, 0.482353, 1)
+
+[node name="BottomShade" type="ColorRect" parent="Walls/WallNorth"]
+offset_left = -1304.0
+offset_top = 16.0
+offset_right = 1304.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.058824, 0.086275, 0.14902, 1)
+
+[node name="WallSouth" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, 720)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallSouth"]
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Body" type="ColorRect" parent="Walls/WallSouth"]
+offset_left = -1304.0
+offset_top = -24.0
+offset_right = 1304.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.141176, 0.196078, 0.301961, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Walls/WallSouth"]
+offset_left = -1304.0
+offset_top = -24.0
+offset_right = 1304.0
+offset_bottom = -16.0
+mouse_filter = 2
+color = Color(0.239216, 0.333333, 0.482353, 1)
+
+[node name="BottomShade" type="ColorRect" parent="Walls/WallSouth"]
+offset_left = -1304.0
+offset_top = 16.0
+offset_right = 1304.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.058824, 0.086275, 0.14902, 1)
+
+[node name="WallWest" type="StaticBody2D" parent="Walls"]
+position = Vector2(-1280, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallWest"]
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Body" type="ColorRect" parent="Walls/WallWest"]
+offset_left = -24.0
+offset_top = -696.0
+offset_right = 24.0
+offset_bottom = 696.0
+mouse_filter = 2
+color = Color(0.141176, 0.196078, 0.301961, 1)
+
+[node name="LeftEdge" type="ColorRect" parent="Walls/WallWest"]
+offset_left = -24.0
+offset_top = -696.0
+offset_right = -16.0
+offset_bottom = 696.0
+mouse_filter = 2
+color = Color(0.239216, 0.333333, 0.482353, 1)
+
+[node name="RightShade" type="ColorRect" parent="Walls/WallWest"]
+offset_left = 16.0
+offset_top = -696.0
+offset_right = 24.0
+offset_bottom = 696.0
+mouse_filter = 2
+color = Color(0.058824, 0.086275, 0.14902, 1)
+
+[node name="WallEast" type="StaticBody2D" parent="Walls"]
+position = Vector2(1280, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallEast"]
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Body" type="ColorRect" parent="Walls/WallEast"]
+offset_left = -24.0
+offset_top = -696.0
+offset_right = 24.0
+offset_bottom = 696.0
+mouse_filter = 2
+color = Color(0.141176, 0.196078, 0.301961, 1)
+
+[node name="LeftEdge" type="ColorRect" parent="Walls/WallEast"]
+offset_left = -24.0
+offset_top = -696.0
+offset_right = -16.0
+offset_bottom = 696.0
+mouse_filter = 2
+color = Color(0.239216, 0.333333, 0.482353, 1)
+
+[node name="RightShade" type="ColorRect" parent="Walls/WallEast"]
+offset_left = 16.0
+offset_top = -696.0
+offset_right = 24.0
+offset_bottom = 696.0
+mouse_filter = 2
+color = Color(0.058824, 0.086275, 0.14902, 1)
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="CorePillar" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(500, -220)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/CorePillar"]
+shape = SubResource("RectangleShape2D_core_pillar")
+
+[node name="Body" type="ColorRect" parent="Obstacles/CorePillar"]
+offset_left = -90.0
+offset_top = -90.0
+offset_right = 90.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.152941, 0.211765, 0.329412, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Obstacles/CorePillar"]
+offset_left = -90.0
+offset_top = -90.0
+offset_right = 90.0
+offset_bottom = -80.0
+mouse_filter = 2
+color = Color(0.266667, 0.372549, 0.552941, 1)
+
+[node name="BottomShade" type="ColorRect" parent="Obstacles/CorePillar"]
+offset_left = -90.0
+offset_top = 80.0
+offset_right = 90.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.062745, 0.098039, 0.168627, 1)
+
+[node name="InsetPanel" type="ColorRect" parent="Obstacles/CorePillar"]
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(0.086275, 0.137255, 0.227451, 1)
+
+[node name="Core" type="ColorRect" parent="Obstacles/CorePillar"]
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 0.705882, 0.329412, 1)
+
+[node name="CoreInner" type="ColorRect" parent="Obstacles/CorePillar"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.92549, 0.784314, 1)
+
+[node name="Light" type="PointLight2D" parent="Obstacles/CorePillar"]
+color = Color(1, 0.705882, 0.329412, 1)
+energy = 1.25
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 2.6
+
+[node name="BarrierWest" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-720, -260)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BarrierWest"]
+shape = SubResource("RectangleShape2D_barrier_west")
+
+[node name="Body" type="ColorRect" parent="Obstacles/BarrierWest"]
+offset_left = -170.0
+offset_top = -24.0
+offset_right = 170.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.152941, 0.211765, 0.329412, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Obstacles/BarrierWest"]
+offset_left = -170.0
+offset_top = -24.0
+offset_right = 170.0
+offset_bottom = -16.0
+mouse_filter = 2
+color = Color(0.266667, 0.372549, 0.552941, 1)
+
+[node name="BottomShade" type="ColorRect" parent="Obstacles/BarrierWest"]
+offset_left = -170.0
+offset_top = 16.0
+offset_right = 170.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.062745, 0.098039, 0.168627, 1)
+
+[node name="Accent" type="ColorRect" parent="Obstacles/BarrierWest"]
+offset_left = -140.0
+offset_top = -4.0
+offset_right = 140.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.227451, 0.65098, 0.733333, 1)
+
+[node name="PillarSouthWest" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-480, 300)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/PillarSouthWest"]
+shape = SubResource("RectangleShape2D_pillar_sw")
+
+[node name="Body" type="ColorRect" parent="Obstacles/PillarSouthWest"]
+offset_left = -46.0
+offset_top = -120.0
+offset_right = 46.0
+offset_bottom = 120.0
+mouse_filter = 2
+color = Color(0.152941, 0.211765, 0.329412, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Obstacles/PillarSouthWest"]
+offset_left = -46.0
+offset_top = -120.0
+offset_right = 46.0
+offset_bottom = -112.0
+mouse_filter = 2
+color = Color(0.266667, 0.372549, 0.552941, 1)
+
+[node name="BottomShade" type="ColorRect" parent="Obstacles/PillarSouthWest"]
+offset_left = -46.0
+offset_top = 112.0
+offset_right = 46.0
+offset_bottom = 120.0
+mouse_filter = 2
+color = Color(0.062745, 0.098039, 0.168627, 1)
+
+[node name="Inset" type="ColorRect" parent="Obstacles/PillarSouthWest"]
+offset_left = -30.0
+offset_top = -84.0
+offset_right = 30.0
+offset_bottom = 84.0
+mouse_filter = 2
+color = Color(0.086275, 0.137255, 0.227451, 1)
+
+[node name="Accent" type="ColorRect" parent="Obstacles/PillarSouthWest"]
+offset_left = -30.0
+offset_top = 32.0
+offset_right = 30.0
+offset_bottom = 38.0
+mouse_filter = 2
+color = Color(0.94902, 0.65098, 0.352941, 1)
+
+[node name="CrateNorth" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(160, -500)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/CrateNorth"]
+shape = SubResource("RectangleShape2D_crate_north")
+
+[node name="Body" type="ColorRect" parent="Obstacles/CrateNorth"]
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.164706, 0.235294, 0.356863, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Obstacles/CrateNorth"]
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = -40.0
+mouse_filter = 2
+color = Color(0.27451, 0.4, 0.603922, 1)
+
+[node name="BottomShade" type="ColorRect" parent="Obstacles/CrateNorth"]
+offset_left = -48.0
+offset_top = 40.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.062745, 0.098039, 0.168627, 1)
+
+[node name="Band" type="ColorRect" parent="Obstacles/CrateNorth"]
+offset_left = -48.0
+offset_top = -8.0
+offset_right = 48.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.098039, 0.160784, 0.266667, 1)
+
+[node name="Bolt" type="ColorRect" parent="Obstacles/CrateNorth"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.94902, 0.65098, 0.352941, 1)
+
+[node name="BarrierEast" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(840, 250)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BarrierEast"]
+shape = SubResource("RectangleShape2D_barrier_east")
+
+[node name="Body" type="ColorRect" parent="Obstacles/BarrierEast"]
+offset_left = -150.0
+offset_top = -24.0
+offset_right = 150.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.152941, 0.211765, 0.329412, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Obstacles/BarrierEast"]
+offset_left = -150.0
+offset_top = -24.0
+offset_right = 150.0
+offset_bottom = -16.0
+mouse_filter = 2
+color = Color(0.266667, 0.372549, 0.552941, 1)
+
+[node name="BottomShade" type="ColorRect" parent="Obstacles/BarrierEast"]
+offset_left = -150.0
+offset_top = 16.0
+offset_right = 150.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.062745, 0.098039, 0.168627, 1)
+
+[node name="Accent" type="ColorRect" parent="Obstacles/BarrierEast"]
+offset_left = -120.0
+offset_top = -4.0
+offset_right = 120.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.890196, 0.603922, 0.321569, 1)
+
+[node name="PlinthSouth" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(360, 470)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/PlinthSouth"]
+shape = SubResource("RectangleShape2D_plinth_south")
+
+[node name="Body" type="ColorRect" parent="Obstacles/PlinthSouth"]
+offset_left = -90.0
+offset_top = -42.0
+offset_right = 90.0
+offset_bottom = 42.0
+mouse_filter = 2
+color = Color(0.129412, 0.196078, 0.301961, 1)
+
+[node name="TopEdge" type="ColorRect" parent="Obstacles/PlinthSouth"]
+offset_left = -90.0
+offset_top = -42.0
+offset_right = 90.0
+offset_bottom = -34.0
+mouse_filter = 2
+color = Color(0.243137, 0.345098, 0.521569, 1)
+
+[node name="BottomShade" type="ColorRect" parent="Obstacles/PlinthSouth"]
+offset_left = -90.0
+offset_top = 34.0
+offset_right = 90.0
+offset_bottom = 42.0
+mouse_filter = 2
+color = Color(0.062745, 0.098039, 0.168627, 1)
+
+[node name="Inset" type="ColorRect" parent="Obstacles/PlinthSouth"]
+offset_left = -56.0
+offset_top = -22.0
+offset_right = 56.0
+offset_bottom = 22.0
+mouse_filter = 2
+color = Color(0.078431, 0.129412, 0.211765, 1)
+
+[node name="Accent" type="ColorRect" parent="Obstacles/PlinthSouth"]
+offset_left = -24.0
+offset_top = -4.0
+offset_right = 24.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.298039, 0.843137, 0.909804, 1)
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="CenterLight" type="PointLight2D" parent="Lights"]
+color = Color(0.72, 0.91, 1, 1)
+energy = 1.1
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 4.4
+
+[node name="FixtureWest" type="Node2D" parent="Lights"]
+position = Vector2(-900, -500)
+
+[node name="Rim" type="ColorRect" parent="Lights/FixtureWest"]
+offset_left = -22.0
+offset_top = -22.0
+offset_right = 22.0
+offset_bottom = 22.0
+mouse_filter = 2
+color = Color(0.207843, 0.309804, 0.470588, 1)
+
+[node name="Base" type="ColorRect" parent="Lights/FixtureWest"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.047059, 0.082353, 0.145098, 1)
+
+[node name="Glow" type="ColorRect" parent="Lights/FixtureWest"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(1, 0.705882, 0.329412, 1)
+
+[node name="Core" type="ColorRect" parent="Lights/FixtureWest"]
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.952941, 0.85098, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="Lights/FixtureWest"]
+color = Color(1, 0.721569, 0.407843, 1)
+energy = 1.3
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 3.2
+
+[node name="FixtureEast" type="Node2D" parent="Lights"]
+position = Vector2(940, 500)
+
+[node name="Rim" type="ColorRect" parent="Lights/FixtureEast"]
+offset_left = -22.0
+offset_top = -22.0
+offset_right = 22.0
+offset_bottom = 22.0
+mouse_filter = 2
+color = Color(0.207843, 0.309804, 0.470588, 1)
+
+[node name="Base" type="ColorRect" parent="Lights/FixtureEast"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.047059, 0.082353, 0.145098, 1)
+
+[node name="Glow" type="ColorRect" parent="Lights/FixtureEast"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(1, 0.705882, 0.329412, 1)
+
+[node name="Core" type="ColorRect" parent="Lights/FixtureEast"]
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1, 0.952941, 0.85098, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="Lights/FixtureEast"]
+color = Color(1, 0.721569, 0.407843, 1)
+energy = 1.3
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 3.2
+
+[node name="FixtureNorthEast" type="Node2D" parent="Lights"]
+position = Vector2(900, -540)
+
+[node name="Rim" type="ColorRect" parent="Lights/FixtureNorthEast"]
+offset_left = -22.0
+offset_top = -22.0
+offset_right = 22.0
+offset_bottom = 22.0
+mouse_filter = 2
+color = Color(0.207843, 0.309804, 0.470588, 1)
+
+[node name="Base" type="ColorRect" parent="Lights/FixtureNorthEast"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.047059, 0.082353, 0.145098, 1)
+
+[node name="Glow" type="ColorRect" parent="Lights/FixtureNorthEast"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.298039, 0.843137, 0.909804, 1)
+
+[node name="Core" type="ColorRect" parent="Lights/FixtureNorthEast"]
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.843137, 0.972549, 1, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="Lights/FixtureNorthEast"]
+color = Color(0.423529, 0.862745, 1, 1)
+energy = 1.15
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 3.2
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="TestEnemy" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(480, 100)
+
+[node name="Chest" parent="." instance=ExtResource("5_chest")]
+position = Vector2(620, 560)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.58, 0.64, 0.8, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="ControlsHint" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 1256.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.780392, 0.878431, 0.968627, 0.85)
+theme_override_colors/font_shadow_color = Color(0.027451, 0.043137, 0.078431, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 14
+text = "WASD — движение  ·  Мышь — прицел  ·  ЛКМ — атака  ·  Space — уклонение  ·  Q / E / R — способности  ·  E — взаимодействие  ·  C — ядро  ·  I / Tab — инвентарь"
+
+[node name="HealthLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 48.0
+offset_right = 424.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.560784, 0.878431, 0.827451, 0.95)
+theme_override_colors/font_shadow_color = Color(0.027451, 0.043137, 0.078431, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
+text = "HP 100 / 100"
+
+[node name="EnergyLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 78.0
+offset_right = 1000.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 0.85098, 0.552941, 0.95)
+theme_override_colors/font_shadow_color = Color(0.027451, 0.043137, 0.078431, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = "ЭНЕРГИЯ 100 / 100    ·    Q: —    ·    E: —    ·    R: —"
+
+[node name="CoreUI" parent="." instance=ExtResource("4_core_ui")]
+
+[node name="InventoryUI" parent="." instance=ExtResource("6_inventory_ui")]

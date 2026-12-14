@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/items/weapon_data.gd" id="1_weapon"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = "pulse_pistol"
+display_name = "Импульсный пистолет"
+description = "Стреляет сгустками импульсной энергии на большой дистанции. Высокая скорострельность, но каждый выстрел слабее удара клинка."
+rarity = 1
+icon_color = Color(1, 0.478431, 0.85098, 1)
+stackable = false
+max_stack = 1
+category = 1
+damage = 7
+attack_speed = 5.0
+reach = 200.0
+hitbox_radius = 14.0
+effect_color = Color(1, 0.478431, 0.85098, 1)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/module_data.gd" id="1_module"]
+
+[resource]
+script = ExtResource("1_module")
+name = "Distortion"
+display_name = "Искажение"
+description = "Искривляет локальное время: враги в радиусе 220 px двигаются на 60% медленнее в течение 2 секунд. В комбинации с «Импульсом» даёт «Временной разлом»."
+energy_cost = 30
+category = 1
+rarity = 1
+icon_color = Color(0.654902, 0.545098, 0.980392, 1)

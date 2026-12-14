@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/progression/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "energy_efficiency"
+title = "Экономное ядро"
+description = "Стоимость способностей и комбо ниже на 6% за каждый ранг (минимум 1 энергия)."
+branch = &"energy"
+stat = &"ability_cost"
+mode = 0
+value_per_rank = -0.06
+max_rank = 3
+required_level = 2
+requires_skill = "energy_deep_reservoir"
+requires_rank = 1
+icon_color = Color(0.74902, 0.921569, 0.54902, 1)

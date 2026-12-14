@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/progression/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "destr_ruin_slayer"
+title = "Сокрушитель руин"
+description = "Вершина ветки: ещё +6% урона оружием за каждый ранг."
+branch = &"destruction"
+stat = &"damage"
+mode = 0
+value_per_rank = 0.06
+max_rank = 2
+required_level = 5
+requires_skill = "destr_sharp_edges"
+requires_rank = 2
+icon_color = Color(1, 0.478431, 0.239216, 1)

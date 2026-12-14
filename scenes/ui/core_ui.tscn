@@ -1,0 +1,362 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/core_ui.gd" id="1_core_ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.0470588, 0.0784314, 0.141176, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.227451, 0.65098, 0.733333, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+bg_color = Color(0.0784314, 0.121569, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.266667, 0.372549, 0.552941, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_energy_bg"]
+bg_color = Color(0.027451, 0.0470588, 0.0941176, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.180392, 0.270588, 0.407843, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_energy_fill"]
+bg_color = Color(0.298039, 0.843137, 0.909804, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="CoreUI" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_core_ui")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0156863, 0.027451, 0.0588235, 0.82)
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+offset_left = 150.0
+offset_top = 40.0
+offset_right = 1130.0
+offset_bottom = 680.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="Layout" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.298039, 0.843137, 0.909804, 1)
+theme_override_font_sizes/font_size = 30
+text = "ЯДРО RE:CORE"
+
+[node name="EnergyLabel" type="Label" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 0.85098, 0.552941, 1)
+theme_override_font_sizes/font_size = 20
+text = "ЭНЕРГИЯ 100 / 100"
+horizontal_alignment = 2
+
+[node name="EnergyBar" type="ProgressBar" parent="Root/Panel/Margin/Layout"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_energy_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_energy_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="SlotsTitle" type="Label" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 15
+text = "СЛОТЫ МОДУЛЕЙ  ·  Q / E / R"
+
+[node name="Slots" type="HBoxContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Slot0" type="PanelContainer" parent="Root/Panel/Margin/Layout/Slots"]
+custom_minimum_size = Vector2(0, 158)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel/Margin/Layout/Slots/Slot0"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="Layout" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Slots/Slot0/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Top" type="HBoxContainer" parent="Root/Panel/Margin/Layout/Slots/Slot0/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="ColorRect" parent="Root/Panel/Margin/Layout/Slots/Slot0/Margin/Layout/Top"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.2, 0.28, 0.42, 1)
+
+[node name="KeyLabel" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot0/Margin/Layout/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.298039, 0.843137, 0.909804, 1)
+theme_override_font_sizes/font_size = 22
+text = "Q"
+vertical_alignment = 1
+
+[node name="CostLabel" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot0/Margin/Layout/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85098, 0.552941, 1)
+theme_override_font_sizes/font_size = 14
+text = "—"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ModuleName" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot0/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 20
+text = "— пусто —"
+text_overrun_behavior = 3
+
+[node name="ModuleInfo" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot0/Margin/Layout"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "Слот свободен"
+autowrap_mode = 2
+
+[node name="RemoveButton" type="Button" parent="Root/Panel/Margin/Layout/Slots/Slot0/Margin/Layout"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "Убрать"
+
+[node name="Slot1" type="PanelContainer" parent="Root/Panel/Margin/Layout/Slots"]
+custom_minimum_size = Vector2(0, 158)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel/Margin/Layout/Slots/Slot1"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="Layout" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Slots/Slot1/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Top" type="HBoxContainer" parent="Root/Panel/Margin/Layout/Slots/Slot1/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="ColorRect" parent="Root/Panel/Margin/Layout/Slots/Slot1/Margin/Layout/Top"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.2, 0.28, 0.42, 1)
+
+[node name="KeyLabel" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot1/Margin/Layout/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.298039, 0.843137, 0.909804, 1)
+theme_override_font_sizes/font_size = 22
+text = "E"
+vertical_alignment = 1
+
+[node name="CostLabel" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot1/Margin/Layout/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85098, 0.552941, 1)
+theme_override_font_sizes/font_size = 14
+text = "—"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ModuleName" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot1/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 20
+text = "— пусто —"
+text_overrun_behavior = 3
+
+[node name="ModuleInfo" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot1/Margin/Layout"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "Слот свободен"
+autowrap_mode = 2
+
+[node name="RemoveButton" type="Button" parent="Root/Panel/Margin/Layout/Slots/Slot1/Margin/Layout"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "Убрать"
+
+[node name="Slot2" type="PanelContainer" parent="Root/Panel/Margin/Layout/Slots"]
+custom_minimum_size = Vector2(0, 158)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel/Margin/Layout/Slots/Slot2"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="Layout" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Slots/Slot2/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Top" type="HBoxContainer" parent="Root/Panel/Margin/Layout/Slots/Slot2/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="ColorRect" parent="Root/Panel/Margin/Layout/Slots/Slot2/Margin/Layout/Top"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.2, 0.28, 0.42, 1)
+
+[node name="KeyLabel" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot2/Margin/Layout/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.298039, 0.843137, 0.909804, 1)
+theme_override_font_sizes/font_size = 22
+text = "R"
+vertical_alignment = 1
+
+[node name="CostLabel" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot2/Margin/Layout/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85098, 0.552941, 1)
+theme_override_font_sizes/font_size = 14
+text = "—"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ModuleName" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot2/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 20
+text = "— пусто —"
+text_overrun_behavior = 3
+
+[node name="ModuleInfo" type="Label" parent="Root/Panel/Margin/Layout/Slots/Slot2/Margin/Layout"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "Слот свободен"
+autowrap_mode = 2
+
+[node name="RemoveButton" type="Button" parent="Root/Panel/Margin/Layout/Slots/Slot2/Margin/Layout"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "Убрать"
+
+[node name="InventoryTitle" type="Label" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 15
+text = "ИНВЕНТАРЬ  ·  нажмите на модуль, чтобы установить его в свободный слот"
+
+[node name="Inventory" type="HBoxContainer" parent="Root/Panel/Margin/Layout"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CombosTitle" type="Label" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 15
+text = "КОМБИНАЦИИ"
+
+[node name="Combos" type="VBoxContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Footer" type="Label" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.8)
+theme_override_font_sizes/font_size = 13
+text = "C / I / Esc — закрыть меню  ·  клик по модулю — установить, «Убрать» — снять"
+horizontal_alignment = 2

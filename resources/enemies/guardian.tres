@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "guardian"
+display_name = "Страж"
+description = "Тяжёлый каменный страж. Медленно наступает, но его броня снижает весь входящий урон на 30%. Перед мощным ударом по площади замирает и на 0.8 с показывает красную зону опасности."
+max_health = 80
+move_speed = 80.0
+damage = 18
+armor = 0.3
+detection_radius = 340.0
+attack_range = 78.0
+attack_interval = 2.2
+telegraph_time = 0.8
+hurt_duration = 0.15
+death_duration = 1.0
+knockback_scale = 0.35
+staggerable = true
+xp_reward = 22
+loot_table = [{
+"chance": 1.0,
+"id": "scrap_metal",
+"max_amount": 4,
+"min_amount": 2
+}, {
+"chance": 0.6,
+"id": "energy_cell",
+"max_amount": 2,
+"min_amount": 1
+}, {
+"chance": 0.35,
+"id": "random_module",
+"max_amount": 1,
+"min_amount": 1
+}]

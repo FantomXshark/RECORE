@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/items/weapon_data.gd" id="1_weapon"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = "energy_blade"
+display_name = "Энергетический клинок"
+description = "Сбалансированный клинок из закалённой энергии. Быстрые взмахи с умеренным уроном — надёжный выбор для ближнего боя."
+rarity = 0
+icon_color = Color(0.298039, 0.843137, 0.909804, 1)
+stackable = false
+max_stack = 1
+category = 1
+damage = 10
+attack_speed = 2.857
+reach = 36.0
+hitbox_radius = 26.0
+effect_color = Color(0.298039, 0.843137, 0.909804, 1)

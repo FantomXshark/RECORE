@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/ruin_guardian_boss.gd" id="1_boss"]
+[ext_resource type="Resource" path="res://resources/enemies/ruin_guardian_boss.tres" id="2_data"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_visual.gd" id="3_visual"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_radial.png" id="4_light"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 44.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
+radius = 760.0
+
+[node name="RuinGuardianBoss" type="CharacterBody2D"]
+z_index = 5
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_boss")
+data = ExtResource("2_data")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3_visual")
+kind = "boss"
+
+[node name="GlowLight" type="PointLight2D" parent="."]
+position = Vector2(0, -8)
+color = Color(0.72, 0.45, 1, 1)
+energy = 1.15
+texture = ExtResource("4_light")
+texture_scale = 2.6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="DetectionZone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone"]
+shape = SubResource("CircleShape2D_detection")

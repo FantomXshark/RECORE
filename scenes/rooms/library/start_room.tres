@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RoomData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/rooms/room_data.gd" id="1_roomdata"]
+
+[resource]
+script = ExtResource("1_roomdata")
+room_id = "start_room"
+allowed_types = ["start"]
+scene_path = "res://scenes/rooms/library/start_room.tscn"
+size = Vector2i(4, 4)
+doors = ["N", "E", "S", "W"]
+tilemap_data = {
+"accent_color": Color(0.309804, 0.878431, 0.815686, 1),
+"accent_soft": Color(0.309804, 0.878431, 0.815686, 0.32),
+"floor_alt_color": Color(0.12549, 0.156863, 0.247059, 1),
+"floor_color": Color(0.101961, 0.12549, 0.203922, 1),
+"grid_color": Color(0.176471, 0.215686, 0.333333, 1),
+"pad_color": Color(0.086275, 0.109804, 0.180392, 1),
+"tile_size": 128,
+"wall_color": Color(0.14902, 0.172549, 0.266667, 1),
+"wall_highlight": Color(0.27451, 0.317647, 0.458824, 1),
+"wall_shadow": Color(0.043137, 0.054902, 0.101961, 1)
+}
+spawn_points = {
+"chests": [],
+"decor": [Vector2i(0, 0), Vector2i(3, 0), Vector2i(0, 3), Vector2i(3, 3)],
+"enemies": [],
+"player_start": Vector2i(2, 2)
+}
+decor_kinds = Array[String](["column", "statue", "rubble", "brazier"])

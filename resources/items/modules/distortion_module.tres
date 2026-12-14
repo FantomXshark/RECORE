@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/items/item_data.gd" id="1_item"]
+[ext_resource type="Resource" path="res://resources/core/modules/distortion.tres" id="2_module"]
+
+[resource]
+script = ExtResource("1_item")
+id = "module_distortion"
+rarity = 2
+icon_color = Color(0.654902, 0.545098, 0.980392, 1)
+stackable = false
+max_stack = 1
+category = 0
+module = ExtResource("2_module")

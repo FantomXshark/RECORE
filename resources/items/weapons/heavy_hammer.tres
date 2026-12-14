@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/items/weapon_data.gd" id="1_weapon"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = "heavy_hammer"
+display_name = "Тяжёлый молот"
+description = "Массивный молот с широкой зоной поражения. Медленные, но сокрушительные удары: один замах бьёт по площади перед собой."
+rarity = 3
+icon_color = Color(1, 0.603922, 0.301961, 1)
+stackable = false
+max_stack = 1
+category = 1
+damage = 24
+attack_speed = 1.2
+reach = 44.0
+hitbox_radius = 38.0
+effect_color = Color(1, 0.603922, 0.301961, 1)

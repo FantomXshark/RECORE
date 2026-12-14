@@ -1,0 +1,40 @@
+# Godot 4 — editor/import cache (regenerated automatically).
+# NOTE: *.import files are intentionally NOT ignored: they belong in version control.
+.godot/
+*.translation
+
+# Local tooling: portable Godot builds, logs, caches, fetch scripts.
+.tools/
+
+# Build output and exported binaries.
+build/
+*.exe
+*.pck
+*.zip
+*.7z
+
+# Engine binaries / export templates (heavy, not project source).
+Godot/
+export_templates/
+*.tpz
+*.app/
+
+# Temporary files.
+.tmp/
+tmp/
+*.tmp
+*.log
+*.bak
+
+# Test output screenshots are kept; local reports/temp captures are not.
+_tests/output/
+tests/output/*.tmp
+
+# Saves produced by local test runs.
+saves/
+
+# OS / IDE noise.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

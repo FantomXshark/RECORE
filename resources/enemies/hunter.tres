@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "hunter"
+display_name = "Охотник"
+description = "Стрелок забытых руин. Держит дистанцию 200-300 px: подходит слишком далеко, отступает слишком близко, а в «окне» стреляет энергетическими снарядами (250 px/s, 8 урона)."
+max_health = 50
+move_speed = 120.0
+damage = 8
+armor = 0.0
+detection_radius = 500.0
+attack_range = 300.0
+attack_interval = 1.7
+telegraph_time = 0.24
+hurt_duration = 0.18
+death_duration = 0.8
+knockback_scale = 0.8
+staggerable = true
+xp_reward = 18
+loot_table = [{
+"chance": 1.0,
+"id": "energy_cell",
+"max_amount": 2,
+"min_amount": 1
+}, {
+"chance": 0.6,
+"id": "scrap_metal",
+"max_amount": 2,
+"min_amount": 1
+}, {
+"chance": 0.3,
+"id": "random_module",
+"max_amount": 1,
+"min_amount": 1
+}]

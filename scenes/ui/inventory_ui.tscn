@@ -1,0 +1,110 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/inventory_ui.gd" id="1_inventory_ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.0470588, 0.0784314, 0.141176, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.227451, 0.65098, 0.733333, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 14
+
+[node name="InventoryUI" type="CanvasLayer"]
+process_mode = 3
+layer = 25
+script = ExtResource("1_inventory_ui")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0156863, 0.027451, 0.0588235, 0.82)
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+offset_left = 130.0
+offset_top = 26.0
+offset_right = 1150.0
+offset_bottom = 694.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.298039, 0.843137, 0.909804, 1)
+theme_override_font_sizes/font_size = 28
+text = "ИНВЕНТАРЬ"
+
+[node name="CapacityLabel" type="Label" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 0.85098, 0.552941, 1)
+theme_override_font_sizes/font_size = 18
+text = "СЛОТЫ 0 / 20"
+horizontal_alignment = 2
+
+[node name="SubTitle" type="Label" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "Клик по модулю — установить его в первый свободный слот ядра RE:CORE  ·  клик по оружию — сделать его активным  ·  рамка слота — редкость предмета"
+
+[node name="Grid" type="GridContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+
+[node name="Spacer" type="Control" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="Root/Panel/Margin/Layout"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 16
+text = " "
+autowrap_mode = 2
+
+[node name="Footer" type="Label" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.8)
+theme_override_font_sizes/font_size = 13
+text = "I / Tab / Esc — закрыть инвентарь  ·  C — меню ядра  ·  пока инвентарь открыт, игра на паузе"
+horizontal_alignment = 2

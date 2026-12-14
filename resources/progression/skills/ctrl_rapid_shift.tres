@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/progression/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "ctrl_rapid_shift"
+title = "Быстрый сдвиг"
+description = "Перезарядка уклонения (Space) короче на 8% за каждый ранг."
+branch = &"control"
+stat = &"dodge_cooldown"
+mode = 0
+value_per_rank = -0.08
+max_rank = 3
+required_level = 1
+requires_skill = ""
+requires_rank = 1
+icon_color = Color(0.341176, 0.803922, 0.921569, 1)

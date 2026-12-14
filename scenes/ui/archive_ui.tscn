@@ -1,0 +1,184 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/archive_ui.gd" id="1_archive"]
+
+[node name="ArchiveUI" type="CanvasLayer"]
+process_mode = 3
+layer = 24
+script = ExtResource("1_archive")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0156863, 0.0235294, 0.054902, 0.86)
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -540.0
+offset_top = -306.0
+offset_right = 540.0
+offset_bottom = 306.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 22
+
+[node name="Layout" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.560784, 0.878431, 0.827451, 1)
+theme_override_colors/font_shadow_color = Color(0.372549, 0.878431, 0.827451, 0.25)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "АРХИВ РУИН"
+
+[node name="HeaderSpacer" type="Control" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CounterLabel" type="Label" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.745098, 0.682353, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Открыто: 0 / 0"
+horizontal_alignment = 2
+
+[node name="SubtitleLabel" type="Label" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.624, 0.706, 0.831, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "Записи, поднятые из руин. Читайте — и помните."
+
+[node name="TopDivider" type="ColorRect" parent="Root/Panel/Margin/Layout"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.372549, 0.878431, 0.827451, 0.28)
+
+[node name="Body" type="HBoxContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+
+[node name="LeftColumn" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Body"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ListCaption" type="Label" parent="Root/Panel/Margin/Layout/Body/LeftColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.624, 0.706, 0.831, 0.72)
+theme_override_font_sizes/font_size = 12
+text = "ОТКРЫТЫЕ ЗАПИСИ"
+
+[node name="ListScroll" type="ScrollContainer" parent="Root/Panel/Margin/Layout/Body/LeftColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="EntryList" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Body/LeftColumn/ListScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Divider" type="ColorRect" parent="Root/Panel/Margin/Layout/Body"]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.372549, 0.878431, 0.827451, 0.22)
+
+[node name="Reader" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="EntryMeta" type="Label" parent="Root/Panel/Margin/Layout/Body/Reader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.745098, 0.682353, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = ""
+autowrap_mode = 3
+
+[node name="EntryTitle" type="Label" parent="Root/Panel/Margin/Layout/Body/Reader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.925, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = ""
+autowrap_mode = 3
+
+[node name="ReaderScroll" type="ScrollContainer" parent="Root/Panel/Margin/Layout/Body/Reader"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="EntryBody" type="Label" parent="Root/Panel/Margin/Layout/Body/Reader/ReaderScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.843, 0.89, 0.957, 0.96)
+theme_override_constants/line_spacing = 7
+theme_override_font_sizes/font_size = 16
+text = ""
+autowrap_mode = 3
+
+[node name="LockedNote" type="Label" parent="Root/Panel/Margin/Layout/Body/Reader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.624, 0.706, 0.831, 0.72)
+theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 12
+text = ""
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HintLabel" type="Label" parent="Root/Panel/Margin/Layout/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.624, 0.706, 0.831, 0.62)
+theme_override_font_sizes/font_size = 12
+text = "Esc / E — закрыть · открытые записи сохраняются автоматически"
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="Root/Panel/Margin/Layout/Footer"]
+custom_minimum_size = Vector2(170, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Закрыть"

@@ -1,0 +1,103 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/dungeons/dungeon_manager.gd" id="1_manager"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/core_ui.tscn" id="3_core_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_ui.tscn" id="4_inventory_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/minimap_ui.tscn" id="5_minimap"]
+[ext_resource type="PackedScene" path="res://scenes/ui/boss_health_bar.tscn" id="6_boss_bar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/progression_ui.tscn" id="7_progression_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_pause_menu"]
+
+[node name="Dungeon" type="Node2D"]
+script = ExtResource("1_manager")
+initial_seed = 0
+room_count = 0
+regenerate_on_exit = true
+new_seed_on_regenerate = true
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="Corridors" type="Node2D" parent="."]
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.56, 0.58, 0.8, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="ControlsHint" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 1256.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.780392, 0.878431, 0.968627, 0.85)
+theme_override_colors/font_shadow_color = Color(0.027451, 0.043137, 0.078431, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 13
+text = "WASD — движение · Мышь — прицел · ЛКМ — атака · Space — уклонение · Q/E/R — способности · E — действие · C — ядро · I/Tab — инвентарь · K — прокачка · Esc — пауза · Выход — портал в комнате босса (возврат на базу)"
+
+[node name="HealthLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 48.0
+offset_right = 424.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.560784, 0.878431, 0.827451, 0.95)
+theme_override_colors/font_shadow_color = Color(0.027451, 0.043137, 0.078431, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
+text = "HP 100 / 100"
+
+[node name="EnergyLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 78.0
+offset_right = 1256.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 0.85098, 0.552941, 0.95)
+theme_override_colors/font_shadow_color = Color(0.027451, 0.043137, 0.078431, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = "ЭНЕРГИЯ 100 / 100    ·    Q: —    ·    E: —    ·    R: —"
+
+[node name="SeedLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 106.0
+offset_right = 1000.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(0.635294, 0.780392, 0.960784, 0.9)
+theme_override_colors/font_shadow_color = Color(0.027451, 0.043137, 0.078431, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 14
+text = "SEED —  ·  генерация подземелья..."
+
+[node name="LevelLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 132.0
+offset_right = 1000.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(1, 0.85098, 0.552941, 0.95)
+theme_override_colors/font_shadow_color = Color(0.027451, 0.043137, 0.078431, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+text = "УР. 1  ·  Опыт 0 / 50  ·  Очки навыков: 0"
+
+[node name="CoreUI" parent="." instance=ExtResource("3_core_ui")]
+
+[node name="InventoryUI" parent="." instance=ExtResource("4_inventory_ui")]
+
+[node name="MinimapUI" parent="." instance=ExtResource("5_minimap")]
+
+[node name="BossHealthBar" parent="." instance=ExtResource("6_boss_bar")]
+
+[node name="ProgressionUI" parent="." instance=ExtResource("7_progression_ui")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("8_pause_menu")]

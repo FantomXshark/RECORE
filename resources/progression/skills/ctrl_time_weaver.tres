@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/progression/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "ctrl_time_weaver"
+title = "Ткач времени"
+description = "Замедление врагов («Искажение», «Разлом времени», комбо) сильнее на 10% за каждый ранг."
+branch = &"control"
+stat = &"slow_power"
+mode = 0
+value_per_rank = 0.1
+max_rank = 3
+required_level = 1
+requires_skill = ""
+requires_rank = 1
+icon_color = Color(0.654902, 0.545098, 0.980392, 1)

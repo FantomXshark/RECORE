@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="RoomData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/rooms/room_data.gd" id="1_roomdata"]
+
+[resource]
+script = ExtResource("1_roomdata")
+room_id = "boss_room"
+allowed_types = ["boss"]
+scene_path = "res://scenes/rooms/library/boss_room.tscn"
+size = Vector2i(6, 6)
+doors = ["N", "E", "S", "W"]
+tilemap_data = {
+"accent_color": Color(0.752941, 0.419608, 1, 1),
+"accent_soft": Color(0.752941, 0.419608, 1, 0.3),
+"floor_alt_color": Color(0.113725, 0.121569, 0.207843, 1),
+"floor_color": Color(0.090196, 0.098039, 0.172549, 1),
+"grid_color": Color(0.168627, 0.180392, 0.313726, 1),
+"pad_color": Color(0.078431, 0.082353, 0.152941, 1),
+"tile_size": 128,
+"wall_color": Color(0.156863, 0.14902, 0.270588, 1),
+"wall_highlight": Color(0.313726, 0.290196, 0.501961, 1),
+"wall_shadow": Color(0.043137, 0.039216, 0.101961, 1)
+}
+spawn_points = {
+"chests": [],
+"decor": [Vector2i(0, 0), Vector2i(5, 0), Vector2i(0, 5), Vector2i(5, 5), Vector2i(4, 0), Vector2i(1, 5)],
+"enemies": [Vector2i(2, 2), Vector2i(4, 1), Vector2i(1, 4)],
+"exit": Vector2i(3, 3)
+}
+decor_kinds = Array[String](["statue", "statue", "broken_column", "brazier", "brazier", "rubble"])

@@ -1,0 +1,222 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/progression_ui.gd" id="1_progression_ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.0470588, 0.0784314, 0.141176, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.227451, 0.65098, 0.733333, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_bg"]
+bg_color = Color(0.027451, 0.0470588, 0.0941176, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.180392, 0.270588, 0.407843, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_fill"]
+bg_color = Color(1, 0.760784, 0.364706, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="ProgressionUI" type="CanvasLayer"]
+process_mode = 3
+layer = 24
+script = ExtResource("1_progression_ui")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0156863, 0.027451, 0.0588235, 0.84)
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+offset_left = 60.0
+offset_top = 22.0
+offset_right = 1220.0
+offset_bottom = 698.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.560784, 0.878431, 0.827451, 1)
+theme_override_font_sizes/font_size = 28
+text = "ПРОКАЧКА"
+
+[node name="LevelLabel" type="Label" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.93, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Уровень 1"
+
+[node name="PointsLabel" type="Label" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.85098, 0.552941, 1)
+theme_override_font_sizes/font_size = 20
+text = "Очки навыков: 0"
+
+[node name="HintLabel" type="Label" parent="Root/Panel/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "K / Esc — закрыть"
+
+[node name="XpRow" type="HBoxContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="XpBar" type="ProgressBar" parent="Root/Panel/Margin/Layout/XpRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_xp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xp_fill")
+max_value = 50.0
+show_percentage = false
+
+[node name="XpLabel" type="Label" parent="Root/Panel/Margin/Layout/XpRow"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Опыт 0 / 50"
+
+[node name="SummaryLabel" type="Label" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "Характеристики:"
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Columns" type="HBoxContainer" parent="Root/Panel/Margin/Layout/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="DestructionColumn" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Scroll/Columns"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="BranchTitle" type="Label" parent="Root/Panel/Margin/Layout/Scroll/Columns/DestructionColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.541176, 0.360784, 1)
+theme_override_font_sizes/font_size = 22
+text = "Разрушение"
+
+[node name="BranchSubtitle" type="Label" parent="Root/Panel/Margin/Layout/Scroll/Columns/DestructionColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 12
+text = "Урон и критические удары"
+
+[node name="Skills" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Scroll/Columns/DestructionColumn"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ControlColumn" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Scroll/Columns"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="BranchTitle" type="Label" parent="Root/Panel/Margin/Layout/Scroll/Columns/ControlColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.654902, 0.545098, 0.980392, 1)
+theme_override_font_sizes/font_size = 22
+text = "Контроль"
+
+[node name="BranchSubtitle" type="Label" parent="Root/Panel/Margin/Layout/Scroll/Columns/ControlColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 12
+text = "Замедление и перезарядка уклонения"
+
+[node name="Skills" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Scroll/Columns/ControlColumn"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="EnergyColumn" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Scroll/Columns"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="BranchTitle" type="Label" parent="Root/Panel/Margin/Layout/Scroll/Columns/EnergyColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.819608, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+text = "Энергия"
+
+[node name="BranchSubtitle" type="Label" parent="Root/Panel/Margin/Layout/Scroll/Columns/EnergyColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 12
+text = "Пул, регенерация и стоимость способностей"
+
+[node name="Skills" type="VBoxContainer" parent="Root/Panel/Margin/Layout/Scroll/Columns/EnergyColumn"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="StatusLabel" type="Label" parent="Root/Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.85, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "За каждое повышение уровня выдаётся 1 очко навыков. Навыки действуют постоянно."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ModuleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/module_data.gd" id="1_module"]
+
+[resource]
+script = ExtResource("1_module")
+name = "Overload"
+display_name = "Перегрузка"
+description = "Заряжает ядро: следующая обычная атака наносит на 50% больше урона (15 вместо 10). В комбинации с «Импульсом» даёт «Взрывной импульс»."
+energy_cost = 40
+category = 2
+rarity = 2
+icon_color = Color(1, 0.603922, 0.301961, 1)

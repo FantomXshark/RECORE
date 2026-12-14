@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/enemies/enemy_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = "ruin_guardian"
+display_name = "Хранитель Руин"
+description = "Древний голем-хранитель библиотеки. Фаза 1 (100-50% HP): медленные удары по площади с телеграфом и призыв двух Разведчиков. Фаза 2 (50-0% HP): ускоряется, стреляет веером из пяти снарядов и бьёт рывком."
+max_health = 500
+move_speed = 88.0
+damage = 16
+armor = 0.0
+detection_radius = 760.0
+attack_range = 0.0
+attack_interval = 0.0
+telegraph_time = 0.8
+hurt_duration = 0.0
+death_duration = 1.6
+knockback_scale = 0.0
+staggerable = false
+xp_reward = 150
+loot_table = [{
+"chance": 1.0,
+"id": "module_ruin_guardian",
+"max_amount": 1,
+"min_amount": 1
+}, {
+"chance": 1.0,
+"id": "energy_cell",
+"max_amount": 5,
+"min_amount": 3
+}, {
+"chance": 1.0,
+"id": "scrap_metal",
+"max_amount": 6,
+"min_amount": 4
+}, {
+"chance": 0.5,
+"id": "random_module",
+"max_amount": 1,
+"min_amount": 1
+}]

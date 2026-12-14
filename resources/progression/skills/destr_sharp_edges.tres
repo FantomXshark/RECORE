@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/progression/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "destr_sharp_edges"
+title = "Заточенные грани"
+description = "Обычные атаки оружием наносят +8% урона за каждый ранг."
+branch = &"destruction"
+stat = &"damage"
+mode = 0
+value_per_rank = 0.08
+max_rank = 3
+required_level = 1
+requires_skill = ""
+requires_rank = 1
+icon_color = Color(1, 0.541176, 0.360784, 1)
